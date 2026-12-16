@@ -1,0 +1,537 @@
+* {
+  box-sizing: border-box;
+}
+.app {
+  --bg: #080f19;
+  --surface: #101e2d;
+  --rail: #0b1623;
+  --fg: #e6edf3;
+  --dim: #9bb0c4;
+  --edge: #24364a;
+  --accent: #31e6b2;
+  --soft: #113832;
+  --blue: #58bdf4;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    14px/1.45 "Segoe UI",
+    Arial,
+    sans-serif;
+  min-height: 100vh;
+}
+.light {
+  --bg: #eff4f8;
+  --surface: #fff;
+  --rail: #f9fbfe;
+  --fg: #11253e;
+  --dim: #50667c;
+  --edge: #dae4ec;
+  --accent: #00785e;
+  --soft: #dbf5ed;
+  --blue: #135ec2;
+  color-scheme: light;
+}
+header,
+.param,
+h3,
+.plotTitle,
+.legend,
+.headline,
+.help,
+button,
+.pick,
+.tag,
+.field,
+.segments,
+.privacy {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 66px;
+  border-bottom: 1px solid var(--edge);
+  padding: 0 23px;
+  gap: 11px;
+  background: var(--rail);
+}
+b {
+  font-size: 19px;
+  letter-spacing: -0.55px;
+}
+em {
+  font-style: normal;
+  color: var(--accent);
+}
+.brand,
+h4,
+.tag,
+code,
+.num {
+  font-family: Consolas, monospace;
+}
+.brand,
+h4,
+.tag {
+  letter-spacing: 1.5px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.sep {
+  color: var(--edge);
+  font-size: 20px;
+  margin: 0 4px;
+}
+.privacy,
+.brand,
+.sep,
+small,
+p,
+.help,
+.legend,
+code,
+label {
+  color: var(--dim);
+}
+.privacy {
+  font-size: 12px;
+  gap: 7px;
+  margin-right: 14px;
+}
+.privacy svg,
+.tag,
+.gain {
+  color: var(--accent);
+}
+.spacer {
+  flex: 1;
+}
+svg.lucide {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.75;
+  flex: none;
+}
+button,
+input,
+select,
+.pick {
+  font: inherit;
+  color: inherit;
+}
+button,
+.pick {
+  background: none;
+  cursor: pointer;
+  border: 0;
+  border-radius: 6px;
+  gap: 8px;
+  padding: 8px 10px;
+  justify-content: center;
+  font-size: 13px;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+button:hover,
+.pick:hover {
+  background: var(--edge);
+  color: var(--fg);
+}
+button:disabled,
+input:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible,
+.pick:focus-within,
+.field:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+header button {
+  border: 1px solid var(--edge);
+}
+button.primary {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 650;
+  padding-inline: 15px;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 202px minmax(0, 1fr) 285px;
+  min-height: calc(100vh - 66px);
+}
+nav,
+aside {
+  background: var(--rail);
+  padding: 0 14px;
+}
+nav {
+  border-right: 1px solid var(--edge);
+}
+nav button,
+.pick {
+  justify-content: flex-start;
+  width: 100%;
+  gap: 11px;
+  color: var(--dim);
+  padding: 10px 12px;
+  margin: 3px 0;
+  position: relative;
+}
+[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+h4 {
+  margin: 26px 12px 12px;
+  color: var(--dim);
+  font-weight: 500;
+}
+.num {
+  font-size: 11px;
+  color: var(--blue);
+  width: 17px;
+}
+p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 13px 0;
+}
+nav p {
+  margin: 14px 12px;
+}
+main {
+  padding: 24px clamp(14px, 1.7vw, 32px);
+  min-width: 0;
+}
+.tag {
+  gap: 8px;
+}
+.tag i {
+  background: var(--accent);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.headline,
+.help {
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.headline {
+  margin-bottom: 18px;
+}
+h1 {
+  font-size: 25px;
+  letter-spacing: -0.6px;
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+code {
+  font-size: 13px;
+}
+code span {
+  color: var(--accent);
+}
+.stats,
+.plot {
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 15px 0;
+}
+.stats > div {
+  padding: 0 1.2vw;
+  border-left: 1px solid var(--edge);
+  min-width: 0;
+}
+.stats > div:first-child {
+  border: 0;
+}
+.stats > div > div {
+  font:
+    600 clamp(16px, 1.43vw, 26px) Consolas,
+    monospace;
+  letter-spacing: -0.7px;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.stats span {
+  color: var(--dim);
+  font:
+    12px "Segoe UI",
+    sans-serif;
+  letter-spacing: 0;
+}
+.stats small {
+  font-size: 12px;
+}
+.plot {
+  overflow: hidden;
+  padding: 0 7px 6px;
+}
+.plotTitle {
+  gap: 4px;
+  padding: 12px 6px 0 12px;
+  flex-wrap: wrap;
+}
+.plotTitle strong {
+  font-weight: 600;
+}
+.legend {
+  margin-left: auto;
+  gap: 15px;
+  font-size: 12px;
+  padding: 0 10px;
+}
+.legend i {
+  display: inline-block;
+  width: 16px;
+  margin: 0 5px 3px 0;
+  border-top: 2px solid;
+}
+.plotTitle button {
+  padding: 6px;
+  color: var(--dim);
+}
+.canvas {
+  height: clamp(203px, calc(50vh - 216px), 540px);
+}
+.big {
+  height: clamp(420px, calc(100vh - 365px), 1100px);
+}
+.help {
+  font-size: 12px;
+}
+.notice {
+  background: var(--surface);
+  border-left: 3px solid var(--blue);
+  margin-bottom: 16px;
+  padding: 12px;
+}
+aside {
+  border-left: 1px solid var(--edge);
+  padding: 0 19px;
+}
+.param {
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  height: 61px;
+}
+aside section {
+  border-top: 1px solid var(--edge);
+  padding: 17px 0;
+}
+h3 {
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 13px;
+}
+h3 svg {
+  color: var(--accent);
+}
+select,
+.field,
+.segments {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: 0 9px;
+  color: var(--fg);
+  width: 100%;
+  height: 35px;
+  font-size: 13px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  margin-top: 10px;
+}
+label {
+  font-size: 12px;
+  display: block;
+  min-width: 0;
+}
+.field,
+.segments {
+  margin-top: 5px;
+}
+.field input {
+  min-width: 0;
+  width: 100%;
+  outline: 0;
+  border: none;
+  background: none;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--fg);
+}
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin: 0;
+  width: 15px;
+  height: 15px;
+}
+.segments {
+  gap: 4px;
+  padding: 3px;
+}
+.segments button {
+  flex: 1;
+  padding: 4px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+@media (max-width: 1180px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr) 265px;
+  }
+  nav {
+    grid-column: 1/-1;
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    border-bottom: 1px solid var(--edge);
+  }
+  nav h4,
+  nav p {
+    display: none;
+  }
+  nav button,
+  .pick {
+    width: auto;
+    flex: none;
+    padding: 9px;
+    white-space: nowrap;
+  }
+  .stats > div {
+    padding: 0 10px;
+  }
+  .legend {
+    gap: 8px;
+  }
+}
+@media (max-width: 880px) {
+  .shell {
+    display: block;
+  }
+  aside {
+    border-top: 1px solid var(--edge);
+    border-left: 0;
+  }
+  .brand,
+  .sep,
+  .privacy {
+    display: none;
+  }
+  header {
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .canvas {
+    height: 245px;
+  }
+  .big {
+    height: 395px;
+  }
+  aside {
+    padding-bottom: 25px;
+  }
+  .help {
+    font-size: 11px;
+  }
+}
+@media (max-width: 580px) {
+  header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px;
+    gap: 3px;
+  }
+  header b {
+    font-size: 15px;
+  }
+  header img {
+    width: 28px;
+  }
+  header button,
+  button.primary {
+    padding: 6px;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .primary svg {
+    display: none;
+  }
+  main {
+    padding: 17px 10px;
+  }
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 12px;
+  }
+  .stats > div:nth-child(4) {
+    border: 0;
+  }
+  .legend {
+    order: 3;
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 0;
+    font-size: 11px;
+  }
+  .plotTitle strong {
+    margin-right: auto;
+  }
+  .headline h1 {
+    font-size: 21px;
+  }
+  .tag {
+    font-size: 10px;
+  }
+  code {
+    font-size: 11px;
+  }
+  .canvas {
+    height: 215px;
+  }
+  .big {
+    height: 360px;
+  }
+  .stats span {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "imported": false,
+  "params": {
+    "source": "Sine",
+    "filter": "Ensemble",
+    "fs": 500,
+    "seconds": 5,
+    "amp": 1,
+    "hz": 12,
+    "seed": 42,
+    "snr": 0,
+    "white": true,
+    "drift": false,
+    "line": 0,
+    "width": 61,
+    "low": 35,
+    "high": 80,
+    "trials": 16
+  }
+}
