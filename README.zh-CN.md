@@ -2,7 +2,7 @@
 
 # BioSignal Studio · 生理信号处理实验室
 
-[English](README.md) · [算法说明](docs/algorithms.md) · [参与贡献](CONTRIBUTING.md) · [MIT](LICENSE)
+**[在线体验](https://csubme.github.io/BioSignal-Studio/)** · [English](README.md) · [算法说明](docs/algorithms.md) · [参与贡献](CONTRIBUTING.md) · [MIT](LICENSE)
 
 在浏览器里生成教学模拟波形，加入指定信噪比的噪声，再从时域、频谱和重建误差判断滤波效果。数据只在浏览器内处理，无需注册。
 

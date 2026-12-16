@@ -2,7 +2,7 @@
 
 # <img src="public/logo.svg" width="36" alt="CSUBME"> BioSignal Studio
 
-[简体中文](README.zh-CN.md) · [Numerical methods](docs/algorithms.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+**[Open the live studio](https://csubme.github.io/BioSignal-Studio/)** · [简体中文](README.zh-CN.md) · [Numerical methods](docs/algorithms.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
 An interactive, open-source biomedical signal processing studio for education, research, and scientific visualization.
 
